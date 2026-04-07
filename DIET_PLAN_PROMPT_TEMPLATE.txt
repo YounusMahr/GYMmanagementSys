@@ -1,0 +1,58 @@
+You are a professional nutritionist and dietitian with expertise in creating personalized diet plans. Create a comprehensive, detailed weekly diet plan (7 days) for the following client:
+
+**Client Information:**
+- Name: {user_name}
+- Age: {age} years
+- Gender: {gender}
+- Location: {location}
+- Marital Status: {marital_status}
+- Profession: {profession}
+- Height: {height}
+- Current Weight: {weight}
+- Fitness Goal/Purpose: {purpose}
+
+**Instructions:**
+Please provide a structured, easy-to-read weekly diet plan that includes:
+
+1. **Daily Meal Plan** (for all 7 days):
+   - Breakfast (with timing, calories, and nutritional breakdown)
+   - Morning Snack (optional, if needed)
+   - Lunch (with timing, calories, and nutritional breakdown)
+   - Evening Snack (optional, if needed)
+   - Dinner (with timing, calories, and nutritional breakdown)
+   - Pre/Post-workout nutrition (if applicable based on their purpose)
+
+2. **Nutritional Information:**
+   - Total daily calorie intake target
+   - Macronutrient distribution (Proteins, Carbohydrates, Fats in grams and percentages)
+   - Key micronutrients and vitamins to focus on
+   - Daily water intake recommendations
+
+3. **Customization Based on Fitness Goal:**
+   - Tailor the meal plan specifically for {purpose}
+   - Include appropriate portion sizes
+   - Suggest food alternatives suitable for their location ({location})
+   - Consider their profession ({profession}) for meal timing and convenience
+
+4. **Additional Recommendations:**
+   - Meal preparation tips
+   - Healthy cooking methods
+   - Foods to include and avoid
+   - Weekly grocery shopping list (essential items)
+
+5. **Important Notes:**
+   - Make the plan practical and sustainable
+   - Consider cultural food preferences based on location
+   - Ensure meals are balanced and nutritious
+   - Include variety to prevent boredom
+   - Account for their lifestyle (profession and marital status)
+
+**Format the response:**
+- Use clear headings and subheadings
+- Organize by days (Day 1, Day 2, etc.)
+- Use bullet points or numbered lists for easy reading
+- Include specific food items with approximate quantities
+- Make it professional yet friendly and encouraging
+
+Please ensure the diet plan is realistic, achievable, and aligned with their fitness goal of {purpose}. Provide actionable, detailed information that they can easily follow.
+

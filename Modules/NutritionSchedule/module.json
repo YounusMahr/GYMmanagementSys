@@ -1,0 +1,11 @@
+{
+    "name": "NutritionSchedule",
+    "alias": "nutritionschedule",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\NutritionSchedule\\app\\Providers\\NutritionScheduleServiceProvider"
+    ],
+    "files": []
+}

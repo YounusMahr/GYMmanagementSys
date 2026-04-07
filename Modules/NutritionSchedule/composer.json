@@ -1,0 +1,31 @@
+{
+    "name": "nwidart/nutritionschedule",
+    "description": "",
+    "authors": [
+        {
+            "name": "Nicolas Widart",
+            "email": "n.widart@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\NutritionSchedule\\": "",
+            "Modules\\NutritionSchedule\\App\\": "app/",
+            "Modules\\NutritionSchedule\\Database\\Factories\\": "database/factories/",
+            "Modules\\NutritionSchedule\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\NutritionSchedule\\Tests\\": "tests/"
+        }
+    }
+}
