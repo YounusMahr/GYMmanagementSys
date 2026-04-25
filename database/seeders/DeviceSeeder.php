@@ -2,9 +2,8 @@
 
 namespace Database\Seeders;
 
-use App\Models\Device;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\Device;
 
 class DeviceSeeder extends Seeder
 {
@@ -13,21 +12,22 @@ class DeviceSeeder extends Seeder
      */
     public function run(): void
     {
-        // Check if device already exists
-        if (Device::where('ip_address', '192.168.100.97')->exists()) {
-            $this->command->info('Device already exists. Skipping...');
-            return;
-        }
+        // First, deactivate all existing devices to ensure only the seeder's configuration is active
+        Device::query()->update(['status' => false]);
 
-        Device::create([
-            'name' => 'Main Entrance Device',
-            'ip_address' => '192.168.100.97',
-            'username' => 'admin',
-            'password' => 'genwizz.com',
-            'port' => 80,
-            'status' => true,
-        ]);
+        // Update or create the live device
+        Device::updateOrCreate(
+            ['name' => 'Live Entrance Device'],
+            [
+                // Use public IP (NO http/https prefix)
+                'ip_address' => '187.124.115.191',
+                'username'   => 'admin',
+                'password'   => 'genwizz.com',
+                'port'       => 9000, // Custom port from your tunnel
+                'status'     => true,
+            ]
+        );
 
-        $this->command->info('Default Hikvision device created successfully!');
+        $this->command->info('Hikvision live device updated successfully! Other devices have been deactivated.');
     }
 }

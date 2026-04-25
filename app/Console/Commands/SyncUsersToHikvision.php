@@ -29,25 +29,24 @@ class SyncUsersToHikvision extends Command
      */
     public function handle()
     {
-        // Get device
+        // Get active devices
         $deviceId = $this->option('device-id');
         
         if ($deviceId) {
-            $device = Device::where('id', $deviceId)->where('status', true)->first();
-            if (!$device) {
+            $devices = Device::where('id', $deviceId)->where('status', true)->get();
+            if ($devices->isEmpty()) {
                 $this->error("Active device with ID {$deviceId} not found!");
                 return Command::FAILURE;
             }
         } else {
-            $device = Device::where('status', true)->first();
-            if (!$device) {
-                $this->error("No active Hikvision device found!");
+            $devices = Device::where('status', true)->get();
+            if ($devices->isEmpty()) {
+                $this->error("No active Hikvision devices found!");
                 return Command::FAILURE;
             }
         }
 
-        $this->info("Using device: {$device->name} ({$device->ip_address}:{$device->port})");
-        $this->newLine();
+        $this->info("Found {$devices->count()} active device(s) to sync.");
 
         // Get members to sync
         $memberId = $this->option('member-id');
@@ -69,100 +68,73 @@ class SyncUsersToHikvision extends Command
         $this->info("Found {$members->count()} member(s) to sync");
         $this->newLine();
 
-        $hikvision = new HikvisionService($device);
-        $successCount = 0;
-        $failCount = 0;
-        $skippedCount = 0;
+        foreach ($devices as $device) {
+            $this->info(">>> Syncing to device: {$device->name} ({$device->ip_address}:{$device->port})");
+            
+            $hikvision = new HikvisionService($device);
+            $successCount = 0;
+            $failCount = 0;
+            $skippedCount = 0;
 
-        $bar = $this->output->createProgressBar($members->count());
-        $bar->start();
+            $bar = $this->output->createProgressBar($members->count());
+            $bar->start();
 
-        foreach ($members as $member) {
-            try {
-                // Use employee_no if available, otherwise use member_id
-                // Remove non-numeric characters if employee_no contains letters (e.g., "M-2" -> "2")
-                $rawEmployeeNo = $member->employee_no ?? $member->member_id ?? $member->id;
-                // Try to extract numeric part, or use as-is if already numeric
-                $employeeNo = preg_replace('/[^0-9]/', '', (string)$rawEmployeeNo);
-                // If empty after removing non-numeric, use the original value
-                if (empty($employeeNo)) {
-                    $employeeNo = (string)$rawEmployeeNo;
-                }
-                $userName = $member->user->name;
+            foreach ($members as $member) {
+                try {
+                    // Use employee_no if available, otherwise use member_id
+                    $rawEmployeeNo = $member->employee_no ?? $member->member_id ?? $member->id;
+                    $employeeNo = preg_replace('/[^0-9]/', '', (string)$rawEmployeeNo);
+                    if (empty($employeeNo)) {
+                        $employeeNo = (string)$rawEmployeeNo;
+                    }
+                    $userName = $member->user->name;
 
-                // Try to create user (POST)
-                $result = $hikvision->createUser($employeeNo, $userName);
-                
-                // If creation fails with "checkUser" error, user might already exist - try update instead
-                if (!$result['success'] && 
-                    isset($result['error']) && 
-                    strpos($result['error'], 'checkUser') !== false) {
-                    // User might already exist, try updating instead
-                    $this->line("  ℹ User might already exist, trying to update...");
-                    $result = $hikvision->updateUser($employeeNo, $userName);
-                }
-                
-                if ($result['success']) {
-                    $successCount++;
+                    // Try to create user (POST)
+                    $result = $hikvision->createUser($employeeNo, $userName);
                     
-                    // Ensure validity period is properly set via PUT request (fixes "Time Duration Failed")
-                    $modifyResult = $hikvision->modifyUserInfo($employeeNo, $userName);
-                    if ($modifyResult['success']) {
-                        $this->newLine();
-                        $this->line("  ✓ Validity period set for {$userName}");
-                    } else {
-                        $this->newLine();
-                        $this->warn("  ⚠ Failed to set validity period for {$userName}: " . ($modifyResult['error'] ?? 'Unknown error'));
+                    if (!$result['success'] && 
+                        isset($result['error']) && 
+                        (strpos($result['error'], 'checkUser') !== false || strpos($result['error'], 'employeeNoAlreadyExist') !== false)) {
+                        $result = $hikvision->updateUser($employeeNo, $userName);
                     }
                     
-                    // Set user permission/access group (fixes "Permission Denied")
-                    $permissionResult = $hikvision->setUserPermission($employeeNo);
-                    if ($permissionResult['success']) {
-                        $this->newLine();
-                        $this->line("  ✓ Permission set for {$userName}");
-                    } else {
-                        $this->newLine();
-                        $this->warn("  ⚠ Failed to set permission for {$userName}: " . ($permissionResult['error'] ?? 'Unknown error'));
-                    }
-                    
-                    // Upload face image if available
-                    if ($member->user->image && file_exists(public_path($member->user->image))) {
-                        $faceResult = $hikvision->uploadFace($employeeNo, public_path($member->user->image));
-                        if ($faceResult['success']) {
-                            $this->newLine();
-                            $this->line("  ✓ Face image uploaded for {$userName}");
-                        } else {
-                            $this->newLine();
-                            $this->warn("  ⚠ Face image upload failed for {$userName}: " . ($faceResult['error'] ?? 'Unknown error'));
+                    if ($result['success']) {
+                        $successCount++;
+                        
+                        // Set validity period
+                        $hikvision->modifyUserInfo($employeeNo, $userName);
+                        
+                        // Set user permission
+                        $hikvision->setUserPermission($employeeNo);
+                        
+                        // Upload face image if available
+                        if ($member->user->image && file_exists(public_path($member->user->image))) {
+                            $hikvision->uploadFace($employeeNo, public_path($member->user->image));
                         }
+                    } else {
+                        $failCount++;
                     }
-                } else {
+                } catch (\Exception $e) {
                     $failCount++;
-                    $this->newLine();
-                    $this->error("  ✗ Failed to sync {$userName}: " . ($result['error'] ?? 'Unknown error'));
+                    Log::error("Sync user error for device {$device->name}: " . $e->getMessage(), [
+                        'member_id' => $member->id,
+                        'device_id' => $device->id,
+                    ]);
                 }
-            } catch (\Exception $e) {
-                $failCount++;
-                $this->newLine();
-                $this->error("  ✗ Exception for {$member->user->name}: " . $e->getMessage());
-                Log::error("Sync user error: " . $e->getMessage(), [
-                    'member_id' => $member->id,
-                    'employee_no' => $employeeNo ?? null,
-                ]);
+
+                $bar->advance();
             }
 
-            $bar->advance();
+            $bar->finish();
+            $this->newLine(2);
+
+            $this->line("  Device {$device->name} Summary:");
+            $this->line("    ✅ Success: {$successCount}");
+            $this->line("    ❌ Failed: {$failCount}");
+            $this->newLine();
         }
 
-        $bar->finish();
-        $this->newLine(2);
-
-        // Summary
-        $this->info("Sync Summary:");
-        $this->line("  ✅ Success: {$successCount}");
-        $this->line("  ❌ Failed: {$failCount}");
-        $this->line("  ⏭ Skipped: {$skippedCount}");
-        $this->line("  📊 Total: {$members->count()}");
+        $this->info("Overall sync process completed.");
 
         return Command::SUCCESS;
     }

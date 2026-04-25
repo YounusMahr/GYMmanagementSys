@@ -261,7 +261,7 @@ class HikvisionService
             $errorMessage .= ': ' . $result['error'];
         } elseif (isset($result['http_code'])) {
             if ($result['http_code'] == 0) {
-                $errorMessage .= ': Unable to reach device. Check IP address (192.168.100.97), port (80), and network connectivity.';
+                $errorMessage .= ": Unable to reach device. Check IP address ({$this->ip}), port ({$this->port}), and network connectivity.";
             } elseif ($result['http_code'] == 401) {
                 $errorMessage .= ': Authentication failed. Check username (admin) and password.';
             } elseif ($result['http_code'] == 404) {
@@ -442,10 +442,10 @@ class HikvisionService
             ],
         ];
 
-        // POST works for both create and update according to guide
+        // Use PUT with Modify endpoint for existing users
         return $this->request(
-            '/ISAPI/AccessControl/UserInfo/Record?format=json',
-            'POST',
+            '/ISAPI/AccessControl/UserInfo/Modify?format=json',
+            'PUT',
             json_encode($jsonData, JSON_UNESCAPED_UNICODE),
             []
         );
