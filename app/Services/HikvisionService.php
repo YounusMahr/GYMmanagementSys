@@ -59,6 +59,7 @@ class HikvisionService
         $ch = curl_init("{$this->baseUrl}{$url}");
 
         $defaultHeaders = [
+            'Accept: */*',
             'Content-Type: application/json',
         ];
 
@@ -75,11 +76,13 @@ class HikvisionService
             CURLOPT_HTTPAUTH => CURLAUTH_DIGEST, // Digest Authentication (required for Hikvision ISAPI)
             CURLOPT_USERPWD => "{$this->username}:{$this->password}",
             CURLOPT_HTTPHEADER => $finalHeaders,
-            CURLOPT_TIMEOUT => 15,
-            CURLOPT_CONNECTTIMEOUT => 5,
+            CURLOPT_TIMEOUT => 30,
+            CURLOPT_CONNECTTIMEOUT => 15,
             CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_VERBOSE => false,
             CURLOPT_ENCODING => '', // Disable automatic encoding
+            CURLOPT_USERAGENT => 'curl/7.61.1', // Match successful CLI curl
+            CURLOPT_IPRESOLVE => CURL_IPRESOLVE_V4, // Force IPv4 to avoid resolution delays
         ];
 
         // Only set SSL options if using HTTPS
