@@ -45,6 +45,7 @@ class Member extends Model
         'profile_image',
         'cover_image',
         'status',
+        'is_synced',
     ];
     public function user(): BelongsTo
     {

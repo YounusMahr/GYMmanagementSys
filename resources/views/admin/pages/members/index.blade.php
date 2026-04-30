@@ -228,9 +228,10 @@
                                                                         class="fas fa-eye"></i></a>
                                                             @endadminCan
                                                             @adminCan('member.update')
-                                                                <button type="button" class="btn btn-success btn-sm me-2"
+                                                                <button type="button" 
+                                                                    class="btn {{ $member->is_synced ? 'btn-success' : 'btn-unsynced' }} btn-sm me-2"
                                                                     onclick="syncToDevice({{ $member->id }})"
-                                                                    title="{{ __('Sync to Device') }}">
+                                                                    title="{{ $member->is_synced ? __('Sync to Device') : __('not sync') }}">
                                                                     <i class="fas fa-sync"></i>
                                                                 </button>
                                                             @endadminCan
@@ -285,6 +286,10 @@
                 success: function(response) {
                     if (response.success) {
                         toastr.success(response.message);
+                        // Reload page after 1 second to show updated sync status
+                        setTimeout(function() {
+                            location.reload();
+                        }, 1000);
                     }
                 },
                 error: function(err) {
@@ -314,6 +319,10 @@
                 success: function(response) {
                     if (response.success) {
                         toastr.success(response.message);
+                        // Reload page after 1 second to show updated status
+                        setTimeout(function() {
+                            location.reload();
+                        }, 1000);
                     } else {
                         toastr.error(response.message || '{{ __('Failed to sync to device') }}');
                     }
@@ -443,6 +452,17 @@
 
         .max-h-400 {
             min-height: 400px;
+        }
+
+        .btn-unsynced {
+            background-color: #BDBDBD !important;
+            color: #fff !important;
+            border-color: #BDBDBD !important;
+        }
+
+        .btn-unsynced:hover {
+            background-color: #a0a0a0 !important;
+            border-color: #a0a0a0 !important;
         }
     </style>
 @endpush

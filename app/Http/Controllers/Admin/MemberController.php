@@ -84,7 +84,13 @@ class MemberController extends Controller
             $trainers = collect([]);
         }
 
-        return view('admin.pages.members.create', compact('memberId', 'lockers', 'paymentGateways', 'plans', 'referrers', 'trainers'));
+        try {
+            $bankInfo = \Modules\BasicPayment\app\Models\BasicPayment::where('key', 'bank_information')->first();
+        } catch (\Exception $e) {
+            $bankInfo = null;
+        }
+
+        return view('admin.pages.members.create', compact('memberId', 'lockers', 'paymentGateways', 'plans', 'referrers', 'trainers', 'bankInfo'));
     }
 
     /**
@@ -422,6 +428,9 @@ class MemberController extends Controller
                     'message' => $result['error'] ?? __('Failed to sync member to device'),
                 ], 400);
             }
+            
+            // Mark as synced
+            $member->update(['is_synced' => true]);
             
             // Wait a moment for device to process user creation/update
             sleep(1);

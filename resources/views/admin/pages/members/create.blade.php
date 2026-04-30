@@ -400,6 +400,13 @@
                                                 @enderror
                                             </div>
 
+                                            <div class="form-group col-md-12 bank_info_container d-none">
+                                                <div class="alert alert-info">
+                                                    <strong>{{ __('Bank Information:') }}</strong>
+                                                    <pre class="mb-0" style="white-space: pre-wrap;">{{ $bankInfo ? $bankInfo->value : '' }}</pre>
+                                                </div>
+                                            </div>
+
                                             <div class="form-group col-md-4">
                                                 <label for="amount">{{ __('Amount') }}</label>
                                                 <div class="input-group">
@@ -663,11 +670,23 @@
                         $('#other_purpose').attr('required', false);
                     }
                 });
+
+                $('#gateway').on('change', function() {
+                    if ($(this).val() == "bank_payment") {
+                        $('.bank_info_container').removeClass('d-none');
+                    } else {
+                        $('.bank_info_container').addClass('d-none');
+                    }
+                });
                 
                 // Initialize visibility on page load
                 if ($('#purpose').val() == "other") {
                     $('.other_purpose_field').removeClass('d-none');
                     $('#other_purpose').attr('required', true);
+                }
+
+                if ($('#gateway').val() == "bank_payment") {
+                    $('.bank_info_container').removeClass('d-none');
                 }
 
                 $('#is_pt').on('change', function() {

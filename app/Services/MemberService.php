@@ -178,8 +178,8 @@ class MemberService
             'status' => $data['status'],
         ]);
 
-        // Sync to Hikvision device
-        $this->syncUserToDevice($member, 'create');
+        // Sync to Hikvision device (Manual sync from list requested)
+        // $this->syncUserToDevice($member, 'create');
 
         return $member;
     }
@@ -193,13 +193,13 @@ class MemberService
 
     public function updateMember(Member $member, array $data)
     {
-        $member->update([...$data, 'dob' => isset($data['dob']) ? now()->parse($data['dob']) : null]);
+        $member->update([...$data, 'dob' => isset($data['dob']) ? now()->parse($data['dob']) : null, 'is_synced' => false]);
         if (isset($data['address'])) {
             $member->user->update(['address' => $data['address']]);
         }
 
-        // Sync to Hikvision device
-        $this->syncUserToDevice($member, 'update');
+        // Sync to Hikvision device (Manual sync from list requested)
+        // $this->syncUserToDevice($member, 'update');
 
         return $member;
     }
@@ -403,6 +403,7 @@ class MemberService
     public function changeStatus(Member $member)
     {
         $member->status = $member->status == 1 ? 0 : 1;
+        $member->is_synced = false;
         $member->save();
 
         // update user status
@@ -410,8 +411,8 @@ class MemberService
         $user->status = $user->status == 'active' ? 'inactive' : 'active';
         $user->save();
 
-        // Sync status to Hikvision device
-        $this->syncUserToDevice($member, 'status');
+        // Sync status to Hikvision device (Manual sync from list requested)
+        // $this->syncUserToDevice($member, 'status');
     }
 
     /**
