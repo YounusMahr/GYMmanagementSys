@@ -561,6 +561,63 @@ class EmailSettingController extends Controller
         }
     }
 
+    public function create_whatsapp_template()
+    {
+        checkAdminHasPermissionAndThrowException('setting.view');
+        return view('globalsetting::messaging.template.create_whatsapp_template');
+    }
+
+    public function store_whatsapp_template(Request $request)
+    {
+        checkAdminHasPermissionAndThrowException('setting.update');
+
+        $rules = [
+            'name' => 'required|string|max:255',
+            'message' => 'required',
+        ];
+        $customMessages = [
+            'name.required' => __('Name is required'),
+            'message.required' => __('Message is required'),
+        ];
+
+        $request->validate($rules, $customMessages);
+
+        try {
+            $template = new WhatsappTemplate();
+            $template->name = str_replace(' ', '_', strtolower($request->name));
+            $template->message = $request->message;
+            $template->save();
+            
+            $notification = __('Created Successfully');
+            $notification = ['message' => $notification, 'alert-type' => 'success'];
+
+            return redirect()->route('admin.whatsapp-gateway-configuration')->with($notification);
+        } catch (\Exception $e) {
+            $notification = __('Something went wrong');
+            $notification = ['message' => $notification, 'alert-type' => 'error'];
+            return redirect()->back()->with($notification);
+        }
+    }
+
+    public function delete_whatsapp_template($id)
+    {
+        checkAdminHasPermissionAndThrowException('setting.update');
+
+        try {
+            $template = WhatsappTemplate::findOrFail($id);
+            $template->delete();
+
+            $notification = __('Deleted Successfully');
+            $notification = ['message' => $notification, 'alert-type' => 'success'];
+
+            return redirect()->route('admin.whatsapp-gateway-configuration')->with($notification);
+        } catch (\Exception $e) {
+            $notification = __('Something went wrong');
+            $notification = ['message' => $notification, 'alert-type' => 'error'];
+            return redirect()->back()->with($notification);
+        }
+    }
+
     public function test_whatsapp_message(Request $request)
     {
         checkAdminHasPermissionAndThrowException('setting.view');

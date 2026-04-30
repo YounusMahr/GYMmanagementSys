@@ -72,7 +72,19 @@ class MemberController extends Controller
             $plans = collect([]);
         }
 
-        return view('admin.pages.members.create', compact('memberId', 'lockers', 'paymentGateways', 'plans'));
+        try {
+            $referrers = \App\Models\User::where('user_type', 'member')->where('status', 'active')->pluck('name')->unique();
+        } catch (\Exception $e) {
+            $referrers = collect([]);
+        }
+
+        try {
+            $trainers = \App\Models\Trainer::with('user')->where('status', 1)->get();
+        } catch (\Exception $e) {
+            $trainers = collect([]);
+        }
+
+        return view('admin.pages.members.create', compact('memberId', 'lockers', 'paymentGateways', 'plans', 'referrers', 'trainers'));
     }
 
     /**
@@ -94,7 +106,7 @@ class MemberController extends Controller
             $member = $this->memberService->createMember($data);
 
             DB::commit();
-            return $this->redirectWithMessage(RedirectType::CREATE->value, 'admin.members.edit', ['member' => $member->id], [
+            return $this->redirectWithMessage(RedirectType::CREATE->value, 'admin.members.create', [], [
                 'message' => __('Member Registered successfully'),
                 'alert-type' => 'success',
             ]);

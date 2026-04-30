@@ -66,8 +66,11 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => ['auth:admi
         Route::get('whatsapp-gateway-configuration', 'whatsapp_gateway_config')->name('whatsapp-gateway-configuration');
         Route::put('update-whatsapp-gateway-configuration', 'update_whatsapp_gateway_config')->name('update-whatsapp-gateway-configuration');
 
+        Route::get('create-whatsapp-template', 'create_whatsapp_template')->name('create-whatsapp-template');
+        Route::post('store-whatsapp-template', 'store_whatsapp_template')->name('store-whatsapp-template');
         Route::get('edit-whatsapp-template/{id}', 'edit_whatsapp_template')->name('edit-whatsapp-template');
         Route::put('update-whatsapp-template/{id}', 'update_whatsapp_template')->name('update-whatsapp-template');
+        Route::delete('delete-whatsapp-template/{id}', 'delete_whatsapp_template')->name('delete-whatsapp-template');
         
         Route::post('test-whatsapp-message', 'test_whatsapp_message')->name('test-whatsapp-message');
     });

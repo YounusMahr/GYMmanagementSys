@@ -545,6 +545,9 @@
                                 </div>
                                     </div>
                                     <div class="tab-pane fade" id="whatsapp_template_tab" role="tabpanel">
+                                        <div class="d-flex justify-content-end align-items-center mb-3">
+                                            <a href="{{ route('admin.create-whatsapp-template') }}" class="btn btn-primary"><i class="fas fa-plus"></i> {{ __('Add Template') }}</a>
+                                        </div>
                                         <div class="table-responsive table-invoice">
                                             <table class="table">
                                                 <thead>
@@ -573,6 +576,13 @@
                                                                 <a href="{{ route('admin.edit-whatsapp-template', $item->id) }}"
                                                                     class="btn btn-success btn-sm"><i
                                                                         class="fas fa-edit"></i></a>
+                                                                <form action="{{ route('admin.delete-whatsapp-template', $item->id) }}" method="POST" class="d-inline">
+                                                                    @csrf
+                                                                    @method('DELETE')
+                                                                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('{{ __('Are you sure you want to delete this template?') }}')">
+                                                                        <i class="fas fa-trash"></i>
+                                                                    </button>
+                                                                </form>
                                                             </td>
                                                         </tr>
                                                     @empty

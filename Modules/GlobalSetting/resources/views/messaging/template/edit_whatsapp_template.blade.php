@@ -38,95 +38,95 @@
                                         </thead>
                                         <tbody>
                                             <tr>
-                                                <td><code>{{user_name}}</code></td>
+                                                <td><code>@{{user_name}}</code></td>
                                                 <td>{{ __('User Name') }}</td>
                                             </tr>
                                             <tr>
-                                                <td><code>{{member_id}}</code></td>
+                                                <td><code>@{{member_id}}</code></td>
                                                 <td>{{ __('Member ID') }}</td>
                                             </tr>
                                             <tr>
-                                                <td><code>{{member_name}}</code></td>
+                                                <td><code>@{{member_name}}</code></td>
                                                 <td>{{ __('Member Name') }}</td>
                                             </tr>
                                             <tr>
-                                                <td><code>{{member_email}}</code></td>
+                                                <td><code>@{{member_email}}</code></td>
                                                 <td>{{ __('Member Email') }}</td>
                                             </tr>
                                             <tr>
-                                                <td><code>{{member_phone}}</code></td>
+                                                <td><code>@{{member_phone}}</code></td>
                                                 <td>{{ __('Member Phone') }}</td>
                                             </tr>
                                             <tr>
-                                                <td><code>{{expiry_date}}</code></td>
+                                                <td><code>@{{expiry_date}}</code></td>
                                                 <td>{{ __('Membership Expiry Date') }}</td>
                                             </tr>
                                             <tr>
-                                                <td><code>{{subscription_start_date}}</code></td>
+                                                <td><code>@{{subscription_start_date}}</code></td>
                                                 <td>{{ __('Subscription Start Date') }}</td>
                                             </tr>
                                             <tr>
-                                                <td><code>{{subscription_end_date}}</code></td>
+                                                <td><code>@{{subscription_end_date}}</code></td>
                                                 <td>{{ __('Subscription End Date') }}</td>
                                             </tr>
                                             <tr>
-                                                <td><code>{{subscription_name}}</code></td>
+                                                <td><code>@{{subscription_name}}</code></td>
                                                 <td>{{ __('Subscription Plan Name') }}</td>
                                             </tr>
                                             <tr>
-                                                <td><code>{{subscription_price}}</code></td>
+                                                <td><code>@{{subscription_price}}</code></td>
                                                 <td>{{ __('Subscription Price') }}</td>
                                             </tr>
                                             <tr>
-                                                <td><code>{{locker_no}}</code></td>
+                                                <td><code>@{{locker_no}}</code></td>
                                                 <td>{{ __('Locker Number') }}</td>
                                             </tr>
                                             <tr>
-                                                <td><code>{{workout_name}}</code></td>
+                                                <td><code>@{{workout_name}}</code></td>
                                                 <td>{{ __('Workout Name') }}</td>
                                             </tr>
                                             <tr>
-                                                <td><code>{{workout_date}}</code></td>
+                                                <td><code>@{{workout_date}}</code></td>
                                                 <td>{{ __('Workout Date') }}</td>
                                             </tr>
                                             <tr>
-                                                <td><code>{{workout_time}}</code></td>
+                                                <td><code>@{{workout_time}}</code></td>
                                                 <td>{{ __('Workout Time') }}</td>
                                             </tr>
                                             <tr>
-                                                <td><code>{{total_amount}}</code></td>
+                                                <td><code>@{{total_amount}}</code></td>
                                                 <td>{{ __('Total Amount') }}</td>
                                             </tr>
                                             <tr>
-                                                <td><code>{{payment_method}}</code></td>
+                                                <td><code>@{{payment_method}}</code></td>
                                                 <td>{{ __('Payment Method') }}</td>
                                             </tr>
                                             <tr>
-                                                <td><code>{{order_status}}</code></td>
+                                                <td><code>@{{order_status}}</code></td>
                                                 <td>{{ __('Order Status') }}</td>
                                             </tr>
                                             <tr>
-                                                <td><code>{{order_date}}</code></td>
+                                                <td><code>@{{order_date}}</code></td>
                                                 <td>{{ __('Order Date') }}</td>
                                             </tr>
                                             <tr>
-                                                <td><code>{{reset_code}}</code></td>
+                                                <td><code>@{{reset_code}}</code></td>
                                                 <td>{{ __('Password Reset Code') }}</td>
                                             </tr>
                                             <tr>
-                                                <td><code>{{notification_message}}</code></td>
+                                                <td><code>@{{notification_message}}</code></td>
                                                 <td>{{ __('Notification Message') }}</td>
                                             </tr>
                                             <tr>
-                                                <td><code>{{attendance_date}}</code></td>
+                                                <td><code>@{{attendance_date}}</code></td>
                                                 <td>{{ __('Attendance Date') }}</td>
                                             </tr>
                                             <tr>
-                                                <td><code>{{attendance_time}}</code></td>
+                                                <td><code>@{{attendance_time}}</code></td>
                                                 <td>{{ __('Attendance Time') }}</td>
                                             </tr>
                                             <tr>
-                                                <td><code>{{app_name}}</code></td>
+                                                <td><code>@{{app_name}}</code></td>
                                                 <td>{{ __('Application Name') }}</td>
                                             </tr>
                                         </tbody>

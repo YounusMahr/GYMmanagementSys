@@ -14,7 +14,7 @@ class SubscriptionHistory extends Model
     /**
      * The attributes that are mass assignable.
      */
-    protected $fillable = ['member_id', 'subscription_plan_id', 'plan_name', 'plan_price', 'cancellation_reason', 'start_date', 'end_date', 'renewal_date', 'status', 'payment_method', 'transaction', 'subscription_type', 'total_amount', 'invoice_id', 'payment_status'];
+    protected $fillable = ['member_id', 'subscription_plan_id', 'plan_name', 'plan_price', 'registration_fee', 'discount_amount', 'discount_percentage', 'personal_training_fee', 'locker_fee', 'trainer_id', 'trainer_name', 'cancellation_reason', 'start_date', 'end_date', 'renewal_date', 'status', 'payment_method', 'transaction', 'subscription_type', 'total_amount', 'invoice_id', 'payment_status'];
 
     /**
      * Get the member that owns the subscription history.

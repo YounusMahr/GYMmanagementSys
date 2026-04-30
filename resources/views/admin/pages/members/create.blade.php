@@ -61,10 +61,23 @@
                                         </div>
                                         <div class="form-group col-md-6">
                                             <label>{{ __('Password') }} <span class="text-danger">*</span></label>
-                                            <input type="password" id="password" class="form-control" name="password"
-                                                value="{{ old('password') }}" autocomplete="off">
+                                            <div class="input-group">
+                                                <input type="password" id="password" class="form-control" name="password"
+                                                    value="{{ old('password') }}" autocomplete="off">
+                                                <div class="input-group-append">
+                                                    <button class="btn btn-outline-secondary" type="button" id="togglePassword" title="{{ __('Show/Hide Password') }}">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                    <button class="btn btn-outline-secondary" type="button" id="generatePassword" title="{{ __('Generate Random Password') }}">
+                                                        <i class="fas fa-random"></i>
+                                                    </button>
+                                                    <button class="btn btn-outline-secondary" type="button" id="copyPassword" title="{{ __('Copy Password') }}">
+                                                        <i class="fas fa-copy"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
                                             @error('password')
-                                                <span class="text-danger">{{ $message }}</span>
+                                                <span class="text-danger d-block mt-1">{{ $message }}</span>
                                             @enderror
                                         </div>
                                         <div class="col-12">
@@ -127,6 +140,13 @@
                                                 <option value="other" {{ old('purpose') == 'other' ? 'selected' : '' }}>{{ __('Other') }}</option>
                                             </select>
                                             @error('purpose')
+                                                <span class="text-danger">{{ $message }}</span>
+                                            @enderror
+                                        </div>
+                                        <div class="form-group col-md-6 other_purpose_field d-none">
+                                            <label for="other_purpose">{{ __('Specify Purpose') }} <span class="text-danger">*</span></label>
+                                            <input type="text" id="other_purpose" class="form-control" name="other_purpose" value="{{ old('other_purpose') }}" placeholder="{{ __('Enter your purpose') }}">
+                                            @error('other_purpose')
                                                 <span class="text-danger">{{ $message }}</span>
                                             @enderror
                                         </div>
@@ -242,25 +262,33 @@
 
                                         <div class="form-group col-md-6">
                                             <label for="referred_by">{{ __('Referred By') }}</label>
-                                            <input type="text" id="referred_by" class="form-control"
-                                                name="referred_by" value="{{ old('referred_by') }}">
+                                            <select name="referred_by" id="referred_by" class="form-control">
+                                                <option value="">{{ __('Select or type a name') }}</option>
+                                                @foreach ($referrers as $referrer)
+                                                    <option value="{{ $referrer }}" {{ old('referred_by') == $referrer ? 'selected' : '' }}>{{ $referrer }}</option>
+                                                @endforeach
+                                            </select>
                                             @error('referred_by')
                                                 <span class="text-danger">{{ $message }}</span>
                                             @enderror
                                         </div>
-                                        <div class="form-group col-md-6">
+                                        <div class="form-group col-md-4">
                                             <label for="locker_no">{{ __('Locker Number') }}</label>
                                             <select name="locker_no" id="locker_no" class="form-control select2">
-                                                <option value="" disabled selected>{{ __('Select Locker') }}
-                                                </option>
+                                                <option value="">{{ __('No Locker') }}</option>
                                                 @foreach ($lockers as $locker)
-                                                    <option value="{{ $locker->locker_no }}">{{ $locker->locker_no }}
-                                                    </option>
+                                                    <option value="{{ $locker->locker_no }}"
+                                                        {{ old('locker_no') == $locker->locker_no ? 'selected' : '' }}>
+                                                        {{ $locker->locker_no }}</option>
                                                 @endforeach
                                             </select>
                                             @error('locker_no')
                                                 <span class="text-danger">{{ $message }}</span>
                                             @enderror
+                                        </div>
+                                        <div class="form-group col-md-4 locker_fee_field d-none">
+                                            <label for="locker_fee">{{ __('Locker Fee') }}</label>
+                                            <input type="number" id="locker_fee" class="form-control" name="locker_fee" value="0" min="0" step="0.01">
                                         </div>
 
                                         <div class="col-12">
@@ -307,13 +335,53 @@
                                                     </option>
                                                     @foreach ($plans as $plan)
                                                         <option value="{{ $plan->id }}"
-                                                            data-amount="{{ currency($plan->plan_price) }}">
+                                                            data-amount="{{ $plan->plan_price }}">
                                                             {{ $plan->plan_name }}</option>
                                                     @endforeach
                                                 </select>
                                                 @error('plan_id')
                                                     <span class="text-danger">{{ $message }}</span>
                                                 @enderror
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <label for="registration_fee">{{ __('Registration Fee') }}</label>
+                                                <input type="number" id="registration_fee" class="form-control" name="registration_fee" value="0" min="0" step="0.01">
+                                            </div>
+
+                                            <div class="form-group col-md-2">
+                                                <label for="discount_amount">{{ __('Discount Amount') }}</label>
+                                                <input type="number" id="discount_amount" class="form-control" name="discount_amount" value="0" min="0" step="0.01">
+                                            </div>
+
+                                            <div class="form-group col-md-2">
+                                                <label for="discount_percentage">{{ __('Discount %') }}</label>
+                                                <input type="text" id="discount_percentage" class="form-control" name="discount_percentage" value="0" readonly>
+                                            </div>
+
+                                            <div class="form-group col-md-12">
+                                                <div class="control-label">{{ __('Personal Training?') }}</div>
+                                                <label class="custom-switch mt-2">
+                                                    <input type="checkbox" name="is_pt" id="is_pt" value="1" class="custom-switch-input">
+                                                    <span class="custom-switch-indicator"></span>
+                                                    <span class="custom-switch-description">{{ __('Enable Personal Training') }}</span>
+                                                </label>
+                                            </div>
+
+                                            <div class="col-12 row pt_fields d-none">
+                                                <div class="form-group col-md-6">
+                                                    <label for="trainer_id">{{ __('Trainer') }}</label>
+                                                    <select name="trainer_id" id="trainer_id" class="form-control">
+                                                        <option value="" disabled selected>{{ __('Select or type a trainer name') }}</option>
+                                                        @foreach ($trainers as $trainer)
+                                                            <option value="{{ $trainer->id }}">{{ $trainer->user->name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                                <div class="form-group col-md-6">
+                                                    <label for="pt_fee">{{ __('Personal Training Fee') }}</label>
+                                                    <input type="number" id="pt_fee" class="form-control" name="pt_fee" value="0" min="0" step="0.01">
+                                                </div>
                                             </div>
 
                                             <div class="form-group col-md-4">
@@ -442,7 +510,69 @@
 
                 $("#title").on("keyup", function(e) {
                     $("#slug").val(convertToSlug($(this).val()));
-                })
+                });
+
+                // Initialize referred by with tags (allows manual typing if not in list)
+                $('#referred_by').select2({
+                    tags: true,
+                    placeholder: "{{ __('Select or type a name') }}",
+                    allowClear: true
+                });
+
+                // Initialize trainer selection with tags
+                $('#trainer_id').select2({
+                    tags: true,
+                    placeholder: "{{ __('Select or type a trainer name') }}",
+                    allowClear: true
+                });
+
+                // Password features
+                $('#togglePassword').on('click', function() {
+                    const passwordInput = $('#password');
+                    const icon = $(this).find('i');
+                    if (passwordInput.attr('type') === 'password') {
+                        passwordInput.attr('type', 'text');
+                        icon.removeClass('fa-eye').addClass('fa-eye-slash');
+                    } else {
+                        passwordInput.attr('type', 'password');
+                        icon.removeClass('fa-eye-slash').addClass('fa-eye');
+                    }
+                });
+
+                $('#generatePassword').on('click', function() {
+                    const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+";
+                    let password = "";
+                    for (let i = 0; i < 12; i++) {
+                        password += chars.charAt(Math.floor(Math.random() * chars.length));
+                    }
+                    $('#password').val(password);
+                    
+                    // Show the password when generated
+                    $('#password').attr('type', 'text');
+                    $('#togglePassword').find('i').removeClass('fa-eye').addClass('fa-eye-slash');
+                    
+                    toastr.success('{{ __("Password generated") }}');
+                });
+
+                $('#copyPassword').on('click', function() {
+                    const passwordInput = document.getElementById("password");
+                    if (passwordInput.value === "") {
+                        toastr.error('{{ __("No password to copy") }}');
+                        return;
+                    }
+                    
+                    // Temporarily change type to text to copy if it's password
+                    const wasPassword = passwordInput.type === 'password';
+                    if (wasPassword) passwordInput.type = 'text';
+                    
+                    passwordInput.select();
+                    passwordInput.setSelectionRange(0, 99999); // For mobile devices
+                    document.execCommand("copy");
+                    
+                    if (wasPassword) passwordInput.type = 'password';
+                    
+                    toastr.success('{{ __("Password copied to clipboard") }}');
+                });
                 $('[name="is_trial"]').on('change', function() {
                     if ($(this).is(':checked')) {
                         $('.is_not_trial').addClass('d-none');
@@ -471,9 +601,9 @@
 
                     let amount = $(this).find(':selected').data('amount');
 
-                    amount = amount.replace(/[^0-9.]/g, '');
+                    // amount = amount.replace(/[^0-9.]/g, ''); // Removed this because data-amount is now a numeric value
                     $('#amount').val(amount);
-                    $("#pay_amount").val(amount);
+                    // $("#pay_amount").val(amount); // We'll calculate this in calculateTotal()
 
                     if (parseFloat(amount) != 0) {
                         $('.payment_method_required').removeClass('d-none');
@@ -481,8 +611,74 @@
 
                         $('.payment_method_required').addClass('d-none');
                     }
+                    
+                    calculateTotal();
+                });
 
-                })
+                function calculateTotal() {
+                    const planPrice = parseFloat($('#plan_id').find(':selected').data('amount')) || 0;
+                    const registrationFee = parseFloat($('#registration_fee').val()) || 0;
+                    const discountAmount = parseFloat($('#discount_amount').val()) || 0;
+                    const isPt = $('#is_pt').is(':checked');
+                    const ptFee = isPt ? (parseFloat($('#pt_fee').val()) || 0) : 0;
+                    const lockerNo = $('#locker_no').val();
+                    const lockerFee = (lockerNo && lockerNo != "") ? (parseFloat($('#locker_fee').val()) || 0) : 0;
+                    
+                    // Calculate Discount Percentage
+                    let discountPercentage = 0;
+                    if (planPrice > 0) {
+                        discountPercentage = (discountAmount / planPrice) * 100;
+                    }
+                    $('#discount_percentage').val(discountPercentage.toFixed(2));
+                    
+                    // Calculate Total Amount
+                    const totalAmount = planPrice + registrationFee + ptFee + lockerFee - discountAmount;
+                    $('#amount').val(totalAmount.toFixed(2));
+                    $('#pay_amount').val(totalAmount.toFixed(2));
+                    
+                    // Trigger keyup on pay_amount to update due_amount if needed
+                    $('#pay_amount').trigger('keyup');
+                }
+
+                $('#registration_fee, #discount_amount, #pt_fee, #locker_fee').on('keyup change', function() {
+                    calculateTotal();
+                });
+
+                $('#locker_no').on('change', function() {
+                    if ($(this).val() != "") {
+                        $('.locker_fee_field').removeClass('d-none');
+                    } else {
+                        $('.locker_fee_field').addClass('d-none');
+                        $('#locker_fee').val(0);
+                    }
+                    calculateTotal();
+                });
+
+                $('#purpose').on('change', function() {
+                    if ($(this).val() == "other") {
+                        $('.other_purpose_field').removeClass('d-none');
+                        $('#other_purpose').attr('required', true);
+                    } else {
+                        $('.other_purpose_field').addClass('d-none');
+                        $('#other_purpose').attr('required', false);
+                    }
+                });
+                
+                // Initialize visibility on page load
+                if ($('#purpose').val() == "other") {
+                    $('.other_purpose_field').removeClass('d-none');
+                    $('#other_purpose').attr('required', true);
+                }
+
+                $('#is_pt').on('change', function() {
+                    if ($(this).is(':checked')) {
+                        $('.pt_fields').removeClass('d-none');
+                    } else {
+                        $('.pt_fields').addClass('d-none');
+                        $('#pt_fee').val(0);
+                    }
+                    calculateTotal();
+                });
 
 
                 $('#pay_amount, #amount').on('keyup', function() {
