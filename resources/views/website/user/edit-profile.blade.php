@@ -63,6 +63,52 @@
                         @enderror
                     </div>
                     <div class="col-xl-3">
+                        <input type="number" id="waist" name="waist" value="{{ old('waist', $member?->waist) }}"
+                            placeholder="{{ __('Waist') }} (inch)"step="any">
+                        @error('waist')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    <div class="col-xl-3">
+                        <input type="number" id="thigh" name="thigh" value="{{ old('thigh', $member?->thigh) }}"
+                            placeholder="{{ __('Thigh') }} (inch)"step="any">
+                        @error('thigh')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    <div class="col-xl-3">
+                        <input type="number" id="age" name="age" value="{{ old('age', $member?->age) }}"
+                            placeholder="{{ __('Age') }}">
+                        @error('age')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    <div class="col-xl-6 wow fadeInUp">
+                        <select name="purpose" id="purpose" class="select_2">
+                            <option value="">{{ __('Select Purpose') }}</option>
+                            <option value="weight_gain" @if (old('purpose', $member?->purpose) == 'weight_gain') selected @endif>{{ __('Weight Gain') }}</option>
+                            <option value="weight_loss" @if (old('purpose', $member?->purpose) == 'weight_loss') selected @endif>{{ __('Weight Loss') }}</option>
+                            <option value="muscle_gain" @if (old('purpose', $member?->purpose) == 'muscle_gain') selected @endif>{{ __('Muscle Gain') }}</option>
+                            <option value="general_fitness" @if (old('purpose', $member?->purpose) == 'general_fitness') selected @endif>{{ __('General Fitness') }}</option>
+                            <option value="other" @if (old('purpose', $member?->purpose) == 'other' || (!in_array($member?->purpose, ['weight_gain', 'weight_loss', 'muscle_gain', 'general_fitness']) && $member?->purpose)) selected @endif>{{ __('Other') }}</option>
+                        </select>
+                        @error('purpose')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    @php
+                        $isOtherPurpose = old('purpose', $member?->purpose) == 'other' || (!in_array($member?->purpose, ['weight_gain', 'weight_loss', 'muscle_gain', 'general_fitness']) && $member?->purpose && $member?->purpose != 'other');
+                        $otherPurposeValue = $isOtherPurpose ? $member?->purpose : '';
+                        if(old('purpose') == 'other') $otherPurposeValue = old('other_purpose');
+                    @endphp
+                    <div class="col-xl-6 other_purpose_field {{ $isOtherPurpose ? '' : 'd-none' }}">
+                        <input type="text" id="other_purpose" name="other_purpose" value="{{ $otherPurposeValue }}"
+                            placeholder="{{ __('Specify Other Purpose') }}">
+                        @error('other_purpose')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    <div class="col-xl-3">
                         @php
                             $bloodGroups = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
                         @endphp
@@ -102,6 +148,35 @@
                             <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
+
+                    <div class="col-xl-4">
+                        <select name="marital_status" id="marital_status" class="select_2">
+                            <option value="">{{ __('Select Marital Status') }}</option>
+                            <option value="single" @if (old('marital_status', $member?->marital_status) == 'single') selected @endif>{{ __('Single') }}</option>
+                            <option value="married" @if (old('marital_status', $member?->marital_status) == 'married') selected @endif>{{ __('Married') }}</option>
+                            <option value="divorced" @if (old('marital_status', $member?->marital_status) == 'divorced') selected @endif>{{ __('Divorced') }}</option>
+                            <option value="widowed" @if (old('marital_status', $member?->marital_status) == 'widowed') selected @endif>{{ __('Widowed') }}</option>
+                        </select>
+                        @error('marital_status')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    <div class="col-xl-4">
+                        <input type="text" id="profession" name="profession"
+                            value="{{ old('profession', $member?->profession) }}"
+                            placeholder="{{ __('Profession') }}">
+                        @error('profession')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    <div class="col-xl-4">
+                        <input type="text" id="location" name="location"
+                            value="{{ old('location', $member?->location) }}"
+                            placeholder="{{ __('Location') }}">
+                        @error('location')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
                 @endif
                 <div class="col-xl-12 wow fadeInUp">
                     <textarea rows="5" placeholder="4A, Park Street, Washington DC, USA." name="address">{{ auth('web')->user()->address }}</textarea>
@@ -118,4 +193,15 @@
             </div>
         </form>
     </div>
+    <script>
+        $(document).ready(function() {
+            $('#purpose').on('change', function() {
+                if ($(this).val() == 'other') {
+                    $('.other_purpose_field').removeClass('d-none');
+                } else {
+                    $('.other_purpose_field').addClass('d-none');
+                }
+            });
+        });
+    </script>
 @endsection
