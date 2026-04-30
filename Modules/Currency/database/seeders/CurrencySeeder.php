@@ -14,12 +14,25 @@ class CurrencySeeder extends Seeder
     {
         if (! MultiCurrency::first()) {
             // stripe, paypal, bank, default currency
+            // PKR (Default)
+            $currency = new MultiCurrency();
+            $currency->currency_name = 'PKR';
+            $currency->country_code = 'PK';
+            $currency->currency_code = 'PKR';
+            $currency->currency_icon = 'Rs';
+            $currency->is_default = 'yes';
+            $currency->currency_rate = 280;
+            $currency->currency_position = 'before_price';
+            $currency->status = 'active';
+            $currency->save();
+
+            // stripe, paypal, bank, non-default currency
             $currency = new MultiCurrency();
             $currency->currency_name = '$-USD';
             $currency->country_code = 'US';
             $currency->currency_code = 'USD';
             $currency->currency_icon = '$';
-            $currency->is_default = 'yes';
+            $currency->is_default = 'no';
             $currency->currency_rate = 1;
             $currency->currency_position = 'before_price';
             $currency->status = 'active';

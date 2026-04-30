@@ -11,6 +11,13 @@ class GlobalSettingDatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // $this->call([]);
+        $this->call([
+            GlobalSettingInfoSeeder::class,
+            EmailTemplateSeeder::class,
+            SmsTemplateSeeder::class,
+            WhatsappTemplateSeeder::class,
+            SeoInfoSeeder::class,
+            CustomPaginationSeeder::class,
+        ]);
     }
 }

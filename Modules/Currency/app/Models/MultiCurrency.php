@@ -14,7 +14,16 @@ class MultiCurrency extends Model
     /**
      * The attributes that are mass assignable.
      */
-    protected $fillable = [];
+    protected $fillable = [
+        'currency_name',
+        'country_code',
+        'currency_code',
+        'currency_icon',
+        'is_default',
+        'currency_rate',
+        'currency_position',
+        'status',
+    ];
 
     public static function boot()
     {
