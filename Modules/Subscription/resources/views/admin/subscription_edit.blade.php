@@ -51,7 +51,7 @@
                                                     </div>
                                                 </div>
                                                 <input type="text" name="plan_price" class="form-control currency"
-                                                    value="{{ $plan->plan_price * $currency_rate }}">
+                                                    value="{{ $plan->plan_price }}">
                                             </div>
                                         </div>
 
@@ -79,7 +79,7 @@
                                                     </div>
                                                 </div>
                                                 <input type="number" name="yearly_price" class="form-control currency"
-                                                    value="{{ $plan->yearly_price * $currency_rate }}">
+                                                    value="{{ $plan->yearly_price }}">
                                             </div>
                                         </div>
 

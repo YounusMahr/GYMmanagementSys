@@ -46,12 +46,10 @@ class SubscriptionPlanController extends Controller
             'serial.required' => __('Serial is required'),
         ]);
 
-        $currency_rate = allCurrencies()->where('currency_code', getSessionCurrency())->first()->currency_rate ?? 1.0;
-
         $plan = new SubscriptionPlan();
         $plan->plan_name = $request->plan_name;
-        $plan->plan_price = $request->plan_price / $currency_rate;
-        $plan->yearly_price = $request->yearly_price ? $request->yearly_price / $currency_rate : null;
+        $plan->plan_price = $request->plan_price;
+        $plan->yearly_price = $request->yearly_price;
         $plan->free_trial = $request->free_trial;
         $plan->expiration_date = $request->expiration_date;
         $plan->serial = $request->serial;
@@ -75,9 +73,7 @@ class SubscriptionPlanController extends Controller
 
         $plan = SubscriptionPlan::find($id);
         $subscriptionTypes = SubscriptionPlanType::getAll();
-        $currency_rate = allCurrencies()->where('currency_code', getSessionCurrency())->first()->currency_rate ?? 1.0;
-
-        return view('subscription::admin.subscription_edit', compact('plan', 'subscriptionTypes', 'currency_rate'));
+        return view('subscription::admin.subscription_edit', compact('plan', 'subscriptionTypes'));
     }
 
     public function update(Request $request, $id)
@@ -97,12 +93,10 @@ class SubscriptionPlanController extends Controller
             'serial.required' => __('Serial is required'),
         ]);
 
-        $currency_rate = allCurrencies()->where('currency_code', getSessionCurrency())->first()->currency_rate ?? 1.0;
-
         $plan = SubscriptionPlan::find($id);
         $plan->plan_name = $request->plan_name;
-        $plan->plan_price = $request->plan_price / $currency_rate;
-        $plan->yearly_price = $request->yearly_price ? $request->yearly_price / $currency_rate : null;
+        $plan->plan_price = $request->plan_price;
+        $plan->yearly_price = $request->yearly_price;
         $plan->free_trial = $request->free_trial;
         $plan->expiration_date = $request->expiration_date;
         $plan->serial = $request->serial;
