@@ -34,7 +34,7 @@ class PurchaseVerifyMiddleware
 
                     return $this->invalidHashed();
                 }
-            } elseif (Carbon::now()->day == 1) {
+            } elseif (Carbon::now()->day == 1 && ! InstallerInfo::isRemoteLocal()) {
                 $response = purchaseVerificationHashed($filepath);
                 if ($response && $response['success']) {
                     return $next($request);

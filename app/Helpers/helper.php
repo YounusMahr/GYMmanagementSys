@@ -256,11 +256,12 @@ function admin_lang() {
 function currency($price = '') {
     // currency information will be loaded by Session value
 
+    $defaultCurrency = allCurrencies()->where('is_default', 'yes')->first();
     $currencySetting = allCurrencies()->where('currency_code', getSessionCurrency())->first();
 
     $currency_icon = $currencySetting->currency_icon;
     $currency_code = $currencySetting->currency_code;
-    $currency_rate = $currencySetting->currency_rate;
+    $currency_rate = $currencySetting->currency_rate / $defaultCurrency->currency_rate;
     $currency_position = $currencySetting->currency_position;
     if ($price) {
         $price = (remove_comma($price)) * $currency_rate;

@@ -90,7 +90,13 @@ class MemberController extends Controller
             $bankInfo = null;
         }
 
-        return view('admin.pages.members.create', compact('memberId', 'lockers', 'paymentGateways', 'plans', 'referrers', 'trainers', 'bankInfo'));
+        try {
+            $regFee = \Modules\Subscription\app\Models\RegistrationFee::first();
+        } catch (\Exception $e) {
+            $regFee = null;
+        }
+
+        return view('admin.pages.members.create', compact('memberId', 'lockers', 'paymentGateways', 'plans', 'referrers', 'trainers', 'bankInfo', 'regFee'));
     }
 
     /**
@@ -138,7 +144,13 @@ class MemberController extends Controller
         $paymentGateways = getPaymentGateway();
         $plans = getSubscriptionPlans();
 
-        return view('admin.pages.members.show', compact('user', 'member', 'lockers', 'paymentGateways', 'plans'));
+        try {
+            $regFee = \Modules\Subscription\app\Models\RegistrationFee::first();
+        } catch (\Exception $e) {
+            $regFee = null;
+        }
+
+        return view('admin.pages.members.show', compact('user', 'member', 'lockers', 'paymentGateways', 'plans', 'regFee'));
     }
 
     /**

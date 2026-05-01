@@ -12,6 +12,7 @@ use App\Jobs\DefaultMailJob;
 use App\Mail\GlobalMail;
 use App\Mail\MemberSubscriptionMail;
 use App\Services\HikvisionService;
+use App\Services\WhatsappService;
 use App\Traits\MailSenderTrait;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
@@ -20,6 +21,8 @@ use Illuminate\Support\Facades\Mail;
 use Modules\GlobalSetting\app\Models\EmailTemplate;
 use Modules\Subscription\app\Models\SubscriptionHistory;
 use Modules\Subscription\app\Models\SubscriptionPlan;
+use Modules\GlobalSetting\app\Models\WhatsappTemplate;
+use Modules\GlobalSetting\app\Models\Setting;
 
 class MemberService
 {
@@ -373,6 +376,10 @@ class MemberService
 
 
             $this->sendOrderSuccessMailFromTrait($subject, $message, $member->user, null);
+
+            // Send WhatsApp Notification
+            $this->sendWhatsappSubscriptionNotification($member, $subscription, $subPlan, $data);
+
             return $subscription;
         } catch (\Throwable $th) {
             Log::error($th->getMessage());
@@ -633,6 +640,44 @@ class MemberService
                 'success' => false,
                 'message' => $e->getMessage(),
             ];
+        }
+    }
+    public function sendWhatsappSubscriptionNotification(Member $member, $subscription, $subPlan, $data)
+    {
+        try {
+            $whatsappService = new WhatsappService();
+            
+            // 1. Plan & Discount Notification
+            $template = WhatsappTemplate::where('name', 'subscription_notification')->first();
+            if ($template) {
+                $message = $template->message;
+                $message = str_replace('{{user_name}}', $member->user->name, $message);
+                $message = str_replace('{{plan_name}}', $subPlan->plan_name, $message);
+                $message = str_replace('{{discount_amount}}', $subscription->discount_amount, $message);
+                $message = str_replace('{{discount_percentage}}', $subscription->discount_percentage, $message);
+                $message = str_replace('{{total_amount}}', $subscription->total_amount, $message);
+                
+                $whatsappService->sendWhatsappMessage($member->user->phone, $message);
+            }
+
+            // 2. Fee & Bank Notification (if applicable)
+            if ($data['gateway'] == 'bank' || $subscription->payment_status == 'due') {
+                $feeTemplate = WhatsappTemplate::where('name', 'fee_notification')->first();
+                if ($feeTemplate) {
+                    $bankInfo = Setting::where('key', 'bank_payment')->first();
+                    $accountDetails = $bankInfo ? $bankInfo->value : 'N/A';
+                    
+                    $msg = $feeTemplate->message;
+                    $msg = str_replace('{{user_name}}', $member->user->name, $msg);
+                    $msg = str_replace('{{message}}', "Your subscription fee for " . $subPlan->plan_name . " is " . $subscription->total_amount, $msg);
+                    $msg = str_replace('{{account_details}}', $accountDetails, $msg);
+                    
+                    $whatsappService->sendWhatsappMessage($member->user->phone, $msg);
+                }
+            }
+
+        } catch (\Exception $e) {
+            Log::error('WhatsApp Notification Error: ' . $e->getMessage());
         }
     }
 }

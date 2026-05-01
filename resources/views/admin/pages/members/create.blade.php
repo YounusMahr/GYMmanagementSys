@@ -326,38 +326,49 @@
                                                 @enderror
                                             </div>
                                         </div>
-                                        <div class="col-12 row is_not_trial">
-                                            <div class="form-group col-md-4">
+                                            <div class="col-12 row is_not_trial">
+                                                <div class="form-group col-md-3">
+                                                    <label for="plan_id">{{ __('Plan') }}</label>
+                                                    <select name="plan_id" id="plan_id" class="form-control select2">
+                                                        <option value="" disabled selected>{{ __('Select Plan') }}
+                                                        </option>
+                                                        @foreach ($plans as $plan)
+                                                            <option value="{{ $plan->id }}"
+                                                                data-amount="{{ $plan->plan_price }}">
+                                                                {{ $plan->plan_name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                    @error('plan_id')
+                                                        <span class="text-danger">{{ $message }}</span>
+                                                    @enderror
+                                                </div>
 
-                                                <label for="plan_id">{{ __('Plan') }}</label>
-                                                <select name="plan_id" id="plan_id" class="form-control select2">
-                                                    <option value="" disabled selected>{{ __('Select Plan') }}
-                                                    </option>
-                                                    @foreach ($plans as $plan)
-                                                        <option value="{{ $plan->id }}"
-                                                            data-amount="{{ $plan->plan_price }}">
-                                                            {{ $plan->plan_name }}</option>
-                                                    @endforeach
-                                                </select>
-                                                @error('plan_id')
-                                                    <span class="text-danger">{{ $message }}</span>
-                                                @enderror
-                                            </div>
+                                                <div class="form-group col-md-3">
+                                                    <label for="package_price">{{ __('Package Price') }}</label>
+                                                    <div class="input-group">
+                                                        <div class="input-group-prepend">
+                                                            <div class="input-group-text currency_icon">
+                                                                {{ currency_icon() }}
+                                                            </div>
+                                                        </div>
+                                                        <input type="text" id="package_price" class="form-control" name="package_price" value="0" readonly>
+                                                    </div>
+                                                </div>
 
-                                            <div class="form-group col-md-4">
-                                                <label for="registration_fee">{{ __('Registration Fee') }}</label>
-                                                <input type="number" id="registration_fee" class="form-control" name="registration_fee" value="0" min="0" step="0.01">
-                                            </div>
+                                                <div class="form-group col-md-2">
+                                                    <label for="registration_fee">{{ __('Registration Fee') }}</label>
+                                                    <input type="number" id="registration_fee" class="form-control" name="registration_fee" value="{{ $regFee ? (float)$regFee->amount : 0 }}" min="0" step="0.01">
+                                                </div>
 
-                                            <div class="form-group col-md-2">
-                                                <label for="discount_amount">{{ __('Discount Amount') }}</label>
-                                                <input type="number" id="discount_amount" class="form-control" name="discount_amount" value="0" min="0" step="0.01">
-                                            </div>
+                                                <div class="form-group col-md-2">
+                                                    <label for="discount_amount">{{ __('Discount Amount') }}</label>
+                                                    <input type="number" id="discount_amount" class="form-control" name="discount_amount" value="0" min="0" step="0.01">
+                                                </div>
 
-                                            <div class="form-group col-md-2">
-                                                <label for="discount_percentage">{{ __('Discount %') }}</label>
-                                                <input type="text" id="discount_percentage" class="form-control" name="discount_percentage" value="0" readonly>
-                                            </div>
+                                                <div class="form-group col-md-2">
+                                                    <label for="discount_percentage">{{ __('Discount %') }}</label>
+                                                    <input type="text" id="discount_percentage" class="form-control" name="discount_percentage" value="0" readonly>
+                                                </div>
 
                                             <div class="form-group col-md-12">
                                                 <div class="control-label">{{ __('Personal Training?') }}</div>
@@ -408,35 +419,21 @@
                                             </div>
 
                                             <div class="form-group col-md-4">
-                                                <label for="amount">{{ __('Amount') }}</label>
+                                                <label for="total_amount">{{ __('Total Amount') }}</label>
                                                 <div class="input-group">
                                                     <div class="input-group-prepend">
                                                         <div class="input-group-text currency_icon">
                                                             {{ currency_icon() }}
                                                         </div>
                                                     </div>
-                                                    <input type="text" id="amount" class="form-control"
-                                                        name="amount" value="{{ old('amount') }}">
+                                                    <input type="text" id="total_amount" class="form-control"
+                                                        name="total_amount" value="{{ old('total_amount') }}" readonly>
                                                 </div>
-                                                @error('amount')
+                                                @error('total_amount')
                                                     <span class="text-danger">{{ $message }}</span>
                                                 @enderror
                                             </div>
-                                            <div class="form-group col-md-3">
-                                                <label for="pay_amount">{{ __('Pay Amount') }}</label>
-                                                <div class="input-group">
-                                                    <div class="input-group-prepend">
-                                                        <div class="input-group-text currency_icon">
-                                                            {{ currency_icon() }}
-                                                        </div>
-                                                    </div>
-                                                    <input type="text" id="pay_amount" class="form-control"
-                                                        name="pay_amount" value="{{ old('pay_amount') }}">
-                                                </div>
-                                                @error('pay_amount')
-                                                    <span class="text-danger">{{ $message }}</span>
-                                                @enderror
-                                            </div>
+                                            <input type="hidden" id="pay_amount" name="pay_amount" value="{{ old('pay_amount') }}">
                                             <div class="form-group col-md-3 due_amount_container d-none ">
                                                 <label for="due_amount">{{ __('Due Amount') }}</label>
                                                 <div class="input-group">
@@ -605,11 +602,8 @@
 
                 })
                 $('#plan_id').on('change', function() {
-
-                    let amount = $(this).find(':selected').data('amount');
-
-                    // amount = amount.replace(/[^0-9.]/g, ''); // Removed this because data-amount is now a numeric value
-                    $('#amount').val(amount);
+                    let amount = $(this).find(':selected').data('amount') || 0;
+                    $('#package_price').val(amount);
                     // $("#pay_amount").val(amount); // We'll calculate this in calculateTotal()
 
                     if (parseFloat(amount) != 0) {
@@ -640,10 +634,10 @@
                     
                     // Calculate Total Amount
                     const totalAmount = planPrice + registrationFee + ptFee + lockerFee - discountAmount;
-                    $('#amount').val(totalAmount.toFixed(2));
+                    $('#total_amount').val(totalAmount.toFixed(2));
                     $('#pay_amount').val(totalAmount.toFixed(2));
                     
-                    // Trigger keyup on pay_amount to update due_amount if needed
+                    // Trigger keyup on pay_amount (hidden) to update due_amount if needed
                     $('#pay_amount').trigger('keyup');
                 }
 
@@ -700,9 +694,9 @@
                 });
 
 
-                $('#pay_amount, #amount').on('keyup', function() {
-                    const amount = parseFloat($('#amount').val());
-                    const payAmount = parseFloat($('#pay_amount').val());
+                $('#pay_amount, #total_amount').on('keyup change', function() {
+                    const amount = parseFloat($('#total_amount').val()) || 0;
+                    const payAmount = parseFloat($('#pay_amount').val()) || 0;
                     let dueAmount = amount - payAmount;
 
                     if (dueAmount > 0) {
@@ -723,6 +717,11 @@
                     if ($(this).val() == 'bank') {
                         $('.account_details').removeClass('d-none');
                         $('.account_details textarea').removeAttr('disabled');
+                        
+                        // Auto-fill bank details
+                        const bankDetails = $('.bank_info_container pre').text();
+                        $('#bank_transaction').val(bankDetails);
+                        
                         $('.transaction').addClass('d-none');
                         $('.transaction').attr('disabled', 'disabled');
                     } else {
@@ -730,12 +729,16 @@
                         $('.account_details textarea').removeAttr('disabled');
                         $('.account_details').addClass('d-none');
                         $('.account_details').attr('disabled', 'disabled');
+                        $('#bank_transaction').val('');
                     }
                 })
                 $('.image').on('change', function() {
                     $('.preview').removeClass('d-none');
                 })
                 setupImagePreview('upload', 'preview');
+                
+                // Initialize total on load
+                calculateTotal();
             });
         })(jQuery);
     </script>

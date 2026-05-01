@@ -24,7 +24,11 @@ class AssignSubscriptionRequest extends FormRequest
         return [
             'plan_id' => 'required|numeric',
             'gateway' => 'required|string',
+            'total_amount' => 'required|numeric',
             'pay_amount' => 'required',
+            'registration_fee' => 'nullable|numeric',
+            'discount_amount' => 'nullable|numeric',
+            'discount_percentage' => 'nullable|numeric',
             'due_amount' => 'nullable',
             'due_at' => 'nullable|date|after_or_equal:today',
             'transaction' => 'required_if:account_details,null',

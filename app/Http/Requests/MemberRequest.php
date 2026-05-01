@@ -43,7 +43,7 @@ class MemberRequest extends FormRequest
             'chest' => 'nullable|numeric',
             'waist' => 'nullable|numeric',
             'thigh' => 'nullable|numeric',
-            'amount' => 'nullable|numeric',
+            'total_amount' => 'nullable|numeric',
             'plan_id' => 'nullable|numeric',
             'registration_fee' => 'nullable|numeric|min:0',
             'discount_amount' => 'nullable|numeric|min:0',

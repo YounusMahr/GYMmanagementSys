@@ -40,7 +40,7 @@
                                             <div class="form-group col-md-6">
                                                 <label for="">{{ __('Plan Price') }} <span data-toggle="tooltip"
                                                         data-placement="top" class="fa fa-info-circle text--primary"
-                                                        title="For free plan use(0.00), price should be USD"> <span
+                                                        title="{{ __('For free plan use (0), price should be in your default currency') }}"> <span
                                                             class="text-danger">*</span></label>
                                                 <div class="input-group">
                                                     <div class="input-group-prepend">
@@ -48,7 +48,7 @@
                                                             {{ currency_icon() }}
                                                         </div>
                                                     </div>
-                                                    <input type="number" name="plan_price" class="form-control currency">
+                                                    <input type="text" name="plan_price" class="form-control form_control">
                                                 </div>
                                             </div>
 
@@ -76,7 +76,7 @@
                                                             {{ currency_icon() }}
                                                         </div>
                                                     </div>
-                                                    <input type="number" name="yearly_price" class="form-control currency">
+                                                    <input type="text" name="yearly_price" class="form-control form_control">
                                                 </div>
                                             </div>
 

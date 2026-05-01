@@ -271,13 +271,25 @@
                                             <option value="" disabled selected>{{ __('Select Plan') }}</option>
                                             @foreach ($plans as $plan)
                                                 <option value="{{ $plan->id }}"
-                                                    data-amount="{{ currency($plan->plan_price) }}">
+                                                    data-amount="{{ $plan->plan_price }}">
                                                     {{ $plan->plan_name }}</option>
                                             @endforeach
                                         </select>
                                         @error('plan_id')
                                             <span class="text-danger">{{ $message }}</span>
                                         @enderror
+                                    </div>
+
+                                    <div class="form-group col-md-6">
+                                        <label for="package_price">{{ __('Package Price') }}</label>
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text currency_icon">
+                                                    {{ currency_icon() }}
+                                                </div>
+                                            </div>
+                                            <input type="text" id="package_price" class="form-control" name="package_price" value="0" readonly>
+                                        </div>
                                     </div>
 
                                     <div class="form-group col-md-6">
@@ -297,23 +309,22 @@
                                     </div>
 
                                     <div class="form-group col-md-6">
-                                        <label for="amount">{{ __('Amount') }}<span
-                                                class="text-danger">*</span></label>
-                                        <div class="input-group">
-                                            <div class="input-group-prepend">
-                                                <div class="input-group-text currency_icon">
-                                                    {{ currency_icon() }}
-                                                </div>
-                                            </div>
-                                            <input type="text" id="amount" class="form-control" name="amount"
-                                                value="{{ old('amount') }}">
-                                        </div>
-                                        @error('amount')
-                                            <span class="text-danger">{{ $message }}</span>
-                                        @enderror
+                                        <label for="registration_fee">{{ __('Registration Fee') }}</label>
+                                        <input type="number" id="registration_fee" class="form-control" name="registration_fee" value="{{ $regFee ? (float)$regFee->amount : 0 }}" min="0" step="0.01">
                                     </div>
+
                                     <div class="form-group col-md-6">
-                                        <label for="pay_amount">{{ __('Pay Amount') }}<span
+                                        <label for="discount_amount">{{ __('Discount Amount') }}</label>
+                                        <input type="number" id="discount_amount" class="form-control" name="discount_amount" value="0" min="0" step="0.01">
+                                    </div>
+
+                                    <div class="form-group col-md-6">
+                                        <label for="discount_percentage">{{ __('Discount %') }}</label>
+                                        <input type="text" id="discount_percentage" class="form-control" name="discount_percentage" value="0" readonly>
+                                    </div>
+
+                                    <div class="form-group col-md-6">
+                                        <label for="total_amount">{{ __('Total Amount') }}<span
                                                 class="text-danger">*</span></label>
                                         <div class="input-group">
                                             <div class="input-group-prepend">
@@ -321,13 +332,14 @@
                                                     {{ currency_icon() }}
                                                 </div>
                                             </div>
-                                            <input type="text" id="pay_amount" class="form-control" name="pay_amount"
-                                                value="{{ old('pay_amount') }}">
+                                            <input type="text" id="total_amount" class="form-control" name="total_amount"
+                                                value="{{ old('total_amount') }}" readonly>
                                         </div>
-                                        @error('pay_amount')
+                                        @error('total_amount')
                                             <span class="text-danger">{{ $message }}</span>
                                         @enderror
                                     </div>
+                                    <input type="hidden" id="pay_amount" name="pay_amount" value="{{ old('pay_amount') }}">
                                     <div class="form-group col-md-6 due_amount_container d-none ">
                                         <label for="due_amount">{{ __('Due Amount') }}</label>
                                         <div class="input-group">
@@ -452,13 +464,25 @@
                                             <option value="" disabled selected>{{ __('Select Plan') }}</option>
                                             @foreach ($plans as $plan)
                                                 <option value="{{ $plan->id }}"
-                                                    data-amount="{{ currency($plan->plan_price) }}">
+                                                    data-amount="{{ $plan->plan_price }}">
                                                     {{ $plan->plan_name }}</option>
                                             @endforeach
                                         </select>
                                         @error('plan_id')
                                             <span class="text-danger">{{ $message }}</span>
                                         @enderror
+                                    </div>
+
+                                    <div class="form-group col-md-6">
+                                        <label for="renew_package_price">{{ __('Package Price') }}</label>
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text currency_icon">
+                                                    {{ currency_icon() }}
+                                                </div>
+                                            </div>
+                                            <input type="text" id="renew_package_price" class="form-control" name="package_price" value="0" readonly>
+                                        </div>
                                     </div>
 
                                     <div class="form-group col-md-6">
@@ -478,23 +502,22 @@
                                     </div>
 
                                     <div class="form-group col-md-6">
-                                        <label for="amount">{{ __('Amount') }}<span
-                                                class="text-danger">*</span></label>
-                                        <div class="input-group">
-                                            <div class="input-group-prepend">
-                                                <div class="input-group-text currency_icon">
-                                                    {{ currency_icon() }}
-                                                </div>
-                                            </div>
-                                            <input type="text" id="renew_amount" class="form-control" name="amount"
-                                                value="{{ old('amount') }}">
-                                        </div>
-                                        @error('amount')
-                                            <span class="text-danger">{{ $message }}</span>
-                                        @enderror
+                                        <label for="renew_registration_fee">{{ __('Registration Fee') }}</label>
+                                        <input type="number" id="renew_registration_fee" class="form-control" name="registration_fee" value="{{ $regFee ? (float)$regFee->amount : 0 }}" min="0" step="0.01">
                                     </div>
+
                                     <div class="form-group col-md-6">
-                                        <label for="pay_amount">{{ __('Pay Amount') }}<span
+                                        <label for="renew_discount_amount">{{ __('Discount Amount') }}</label>
+                                        <input type="number" id="renew_discount_amount" class="form-control" name="discount_amount" value="0" min="0" step="0.01">
+                                    </div>
+
+                                    <div class="form-group col-md-6">
+                                        <label for="renew_discount_percentage">{{ __('Discount %') }}</label>
+                                        <input type="text" id="renew_discount_percentage" class="form-control" name="discount_percentage" value="0" readonly>
+                                    </div>
+
+                                    <div class="form-group col-md-6">
+                                        <label for="renew_total_amount">{{ __('Total Amount') }}<span
                                                 class="text-danger">*</span></label>
                                         <div class="input-group">
                                             <div class="input-group-prepend">
@@ -502,13 +525,14 @@
                                                     {{ currency_icon() }}
                                                 </div>
                                             </div>
-                                            <input type="text" id="renew_pay_amount" class="form-control"
-                                                name="pay_amount" value="{{ old('pay_amount') }}">
+                                            <input type="text" id="renew_total_amount" class="form-control" name="total_amount"
+                                                value="{{ old('total_amount') }}" readonly>
                                         </div>
-                                        @error('pay_amount')
+                                        @error('total_amount')
                                             <span class="text-danger">{{ $message }}</span>
                                         @enderror
                                     </div>
+                                    <input type="hidden" id="renew_pay_amount" name="pay_amount" value="{{ old('pay_amount') }}">
                                     <div class="form-group col-md-6 due_amount_container d-none ">
                                         <label for="due_amount">{{ __('Due Amount') }}</label>
                                         <div class="input-group">
@@ -572,63 +596,85 @@
         }
 
         $(document).ready(function() {
-            $('#plan_id, #renew_plan_id').on('change', function() {
+            function calculateTotal(prefix = '') {
+                const planId = prefix === 'renew_' ? '#renew_plan_id' : '#plan_id';
+                const regFeeId = prefix === 'renew_' ? '#renew_registration_fee' : '#registration_fee';
+                const discountId = prefix === 'renew_' ? '#renew_discount_amount' : '#discount_amount';
+                const discountPctId = prefix === 'renew_' ? '#renew_discount_percentage' : '#discount_percentage';
+                const totalId = prefix === 'renew_' ? '#renew_total_amount' : '#total_amount';
+                const payId = prefix === 'renew_' ? '#renew_pay_amount' : '#pay_amount';
 
-                let amount = $(this).find(':selected').data('amount');
-
-                // remove currency icon
-                amount = amount.split('{{ currency_icon() }}')[1];
-
-                amount = amount.replace(/[^0-9.]/g, '');
-
-                if ($(this).attr('id') == 'renew_plan_id') {
-                    $('#renew_amount').val(amount);
-                    $("#renew_pay_amount").val(amount);
-                } else {
-                    $('#amount').val(amount);
-                    $("#pay_amount").val(amount);
+                let planPriceStr = $(planId).find(':selected').data('amount') || '0';
+                let planPrice = parseFloat(planPriceStr) || 0;
+                const pkgPriceId = prefix === 'renew_' ? '#renew_package_price' : '#package_price';
+                $(pkgPriceId).val(planPrice.toFixed(2));
+                
+                const registrationFee = parseFloat($(regFeeId).val()) || 0;
+                const discountAmount = parseFloat($(discountId).val()) || 0;
+                
+                // Calculate Discount Percentage
+                let discountPercentage = 0;
+                if (planPrice > 0) {
+                    discountPercentage = (discountAmount / planPrice) * 100;
                 }
+                $(discountPctId).val(discountPercentage.toFixed(2));
+                
+                // Calculate Total Amount
+                const totalAmount = planPrice + registrationFee - discountAmount;
+                $(totalId).val(totalAmount.toFixed(2));
+                $(payId).val(totalAmount.toFixed(2));
+                
+                // Trigger change for due calculation
+                $(payId).trigger('change');
+            }
 
-            })
+            $('#plan_id, #registration_fee, #discount_amount').on('change keyup', function() {
+                calculateTotal('');
+            });
 
+            $('#renew_plan_id, #renew_registration_fee, #renew_discount_amount').on('change keyup', function() {
+                calculateTotal('renew_');
+            });
 
-            $('#pay_amount, #amount').on('keyup', function() {
-                let amount = $('#amount').val();
-                amount = amount.replace(/[^0-9.]/g, '');
-                amount = parseFloat(amount);
-
-                let payAmount = $('#pay_amount').val();
-                payAmount = payAmount.replace(/[^0-9.]/g, '');
-                payAmount = parseFloat(payAmount);
-                payAmount = isNaN(payAmount) ? 0 : payAmount;
-                amount = isNaN(amount) ? 0 : amount;
-
-
-
+            $('#pay_amount, #total_amount, #renew_pay_amount, #renew_total_amount').on('keyup change', function() {
+                let isRenew = $(this).attr('id').startsWith('renew_');
+                let prefix = isRenew ? 'renew_' : '';
+                
+                const amount = parseFloat($('#' + prefix + 'total_amount').val()) || 0;
+                const payAmount = parseFloat($('#' + prefix + 'pay_amount').val()) || 0;
                 let dueAmount = amount - payAmount;
 
                 if (dueAmount > 0) {
-                    // check if due has .00 value
-                    if (dueAmount % 1 == 0) {
-                        dueAmount += '.00'
-                    }
+                    if (dueAmount % 1 == 0) dueAmount += '.00';
+                    $('#' + prefix + 'due_amount').val(dueAmount);
+                    $('.' + prefix + 'due_amount_container').removeClass('d-none');
+                } else {
+                    $('.' + prefix + 'due_amount_container').addClass('d-none');
+                    $('#' + prefix + 'due_amount').val(0);
+                }
+            })
 
-                    $('#due_amount').val(dueAmount);
-                    $('.due_amount_container').removeClass('d-none');
-                } else {
-                    $('.due_amount_container').addClass('d-none');
-                    $('#due_amount').val(0);
-                }
-            })
             $('#gateway, #renew_gateway').on('change', function() {
-                if ($(this).val() == 'bank_transfer') {
-                    $('.account_details').removeClass('d-none');
-                    $('.transaction').addClass('d-none');
+                let isRenew = $(this).attr('id').startsWith('renew_');
+                let prefix = isRenew ? 'renew_' : '';
+                
+                if ($(this).val() == 'bank') {
+                    $('#' + prefix + 'account_details').closest('.account_details').removeClass('d-none');
+                    $('#' + prefix + 'transaction').closest('.transaction').addClass('d-none');
+                    
+                    // Auto-fill bank details if available
+                    @if(isset($bankInfo))
+                        $('#' + prefix + 'account_details').val(`{!! str_replace(["\r", "\n"], ['\r', '\n'], addslashes($bankInfo->value)) !!}`);
+                    @endif
                 } else {
-                    $('.transaction').removeClass('d-none');
-                    $('.account_details').addClass('d-none');
+                    $('#' + prefix + 'transaction').closest('.transaction').removeClass('d-none');
+                    $('#' + prefix + 'account_details').closest('.account_details').addClass('d-none');
                 }
             })
+            
+            // Initialize totals
+            calculateTotal('');
+            calculateTotal('renew_');
         })
     </script>
 @endpush

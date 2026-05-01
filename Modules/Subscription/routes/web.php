@@ -3,9 +3,15 @@
 use Illuminate\Support\Facades\Route;
 use Modules\Subscription\app\Http\Controllers\Admin\PurchaseController;
 use Modules\Subscription\app\Http\Controllers\Admin\SubscriptionPlanController;
+use Modules\Subscription\app\Http\Controllers\Admin\RegistrationFeeController;
 use Modules\Subscription\app\Http\Controllers\PaymentController;
 
 Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => ['auth:admin', 'translation']], function () {
+
+    Route::controller(RegistrationFeeController::class)->group(function () {
+        Route::get('registration-fee', 'edit')->name('registration-fee.edit');
+        Route::put('registration-fee', 'update')->name('registration-fee.update');
+    });
 
     Route::put('subscription-plan/status/{id}', [SubscriptionPlanController::class, 'status'])->name('subscription-plan.status');
     Route::resource('subscription-plan', SubscriptionPlanController::class)->names('subscription-plan');

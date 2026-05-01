@@ -17,5 +17,8 @@
 
         <li class="{{ Route::is('admin.pending-plan-transaction') ? 'active' : '' }}"><a class="nav-link"
                 href="{{ route('admin.pending-plan-transaction') }}">{{ __('Pending Transaction') }}</a></li>
+
+        <li class="{{ Route::is('admin.registration-fee.edit') ? 'active' : '' }}"><a class="nav-link"
+                href="{{ route('admin.registration-fee.edit') }}">{{ __('Registration Fee') }}</a></li>
     </ul>
 </li>
