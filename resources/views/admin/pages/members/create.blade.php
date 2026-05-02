@@ -351,7 +351,7 @@
                                                                 {{ currency_icon() }}
                                                             </div>
                                                         </div>
-                                                        <input type="text" id="package_price" class="form-control" name="package_price" value="0" readonly>
+                                                        <input type="text" id="package_price" class="form-control" name="package_price" value="0">
                                                     </div>
                                                 </div>
 
@@ -617,7 +617,7 @@
                 });
 
                 function calculateTotal() {
-                    const planPrice = parseFloat($('#plan_id').find(':selected').data('amount')) || 0;
+                    const planPrice = parseFloat($('#package_price').val()) || 0;
                     const registrationFee = parseFloat($('#registration_fee').val()) || 0;
                     const discountAmount = parseFloat($('#discount_amount').val()) || 0;
                     const isPt = $('#is_pt').is(':checked');
@@ -641,7 +641,7 @@
                     $('#pay_amount').trigger('keyup');
                 }
 
-                $('#registration_fee, #discount_amount, #pt_fee, #locker_fee').on('keyup change', function() {
+                $('#package_price, #registration_fee, #discount_amount, #pt_fee, #locker_fee').on('keyup change', function() {
                     calculateTotal();
                 });
 
