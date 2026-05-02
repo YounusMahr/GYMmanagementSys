@@ -617,7 +617,7 @@
                 if (planPrice > 0) {
                     discountPercentage = (discountAmount / planPrice) * 100;
                 }
-                $(discountPctId).val(discountPercentage.toFixed(2));
+                    $(discountPctId).val(Math.round(discountPercentage));
                 
                 // Calculate Total Amount
                 const totalAmount = planPrice + registrationFee - discountAmount;

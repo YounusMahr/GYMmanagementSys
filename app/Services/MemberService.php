@@ -654,7 +654,7 @@ class MemberService
                 $message = str_replace('{{user_name}}', $member->user->name, $message);
                 $message = str_replace('{{plan_name}}', $subPlan->plan_name, $message);
                 $message = str_replace('{{discount_amount}}', $subscription->discount_amount, $message);
-                $message = str_replace('{{discount_percentage}}', $subscription->discount_percentage, $message);
+                $message = str_replace('{{discount_percentage}}', round($subscription->discount_percentage), $message);
                 $message = str_replace('{{total_amount}}', $subscription->total_amount, $message);
                 
                 $whatsappService->sendWhatsappMessage($member->user->phone, $message);

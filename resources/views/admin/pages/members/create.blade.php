@@ -630,7 +630,7 @@
                     if (planPrice > 0) {
                         discountPercentage = (discountAmount / planPrice) * 100;
                     }
-                    $('#discount_percentage').val(discountPercentage.toFixed(2));
+                    $('#discount_percentage').val(Math.round(discountPercentage));
                     
                     // Calculate Total Amount
                     const totalAmount = planPrice + registrationFee + ptFee + lockerFee - discountAmount;
