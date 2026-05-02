@@ -58,7 +58,7 @@
                                                         @elseif ($message->user_selection_type == 'new')
                                                             <span class="badge badge-success">{{ __('New Users') }}</span>
                                                         @else
-                                                            <span class="badge badge-warning">
+                                                            <span class="badge badge-warning text-dark">
                                                                 {{ __('Custom') }} ({{ count($message->selected_user_ids ?? []) }})
                                                             </span>
                                                         @endif
@@ -79,7 +79,7 @@
                                                         @elseif ($message->status == 'cancelled')
                                                             <span class="badge badge-danger">{{ __('Cancelled') }}</span>
                                                         @else
-                                                            <span class="badge badge-warning">{{ __('Pending') }}</span>
+                                                            <span class="badge badge-warning text-dark">{{ __('Pending') }}</span>
                                                         @endif
                                                     </td>
                                                     <td>
