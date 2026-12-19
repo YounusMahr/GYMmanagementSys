@@ -1,0 +1,35 @@
+# ==============================================================================
+# OmniPulse OS - Kubernetes Deployment (ArgoCD GitOps Managed)
+# ==============================================================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: omnipulse-app
+  labels:
+    app: omnipulse-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: omnipulse-app
+  template:
+    metadata:
+      labels:
+        app: omnipulse-app
+    spec:
+      containers:
+        - name: omnipulse-app
+          image: ghcr.io/younusmahr/gymmanagementsys:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 9000
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          envFrom:
+            - secretRef:
+                name: omnipulse-env

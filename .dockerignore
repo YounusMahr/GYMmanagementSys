@@ -1,0 +1,25 @@
+# Ignore version control & IDE files
+.git
+.gitignore
+.idea
+.vscode
+
+# Ignore local environment & secrets
+.env
+.env.*
+!.env.example
+
+# Ignore dependencies (rebuilt inside Docker stages)
+/vendor
+/node_modules
+/public/hot
+/public/storage
+
+# Ignore logs, cache & temporary files
+/storage/*.key
+/storage/logs/*
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+*.log
+set_dummy_credentials.php
