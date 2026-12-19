@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: omnipulse-app
-          image: ghcr.io/younusmahr/gymmanagementsys:latest
+          image: 830460570754.dkr.ecr.ap-south-1.amazonaws.com/ominipulseos:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 9000
