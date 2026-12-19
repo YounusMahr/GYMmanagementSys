@@ -501,6 +501,14 @@
                     @include('contactmessage::sidebar')
                 @endif
             @endif
+
+            <li class="menu-header">{{ __('AI & Automation') }}</li>
+            <li class="{{ Route::is('admin.whatsapp-bot-qr') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('admin.whatsapp-bot-qr') }}">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>{{ __('WhatsApp Bot QR') }}</span>
+                </a>
+            </li>
         </ul>
 
         <div class="py-3 text-center">

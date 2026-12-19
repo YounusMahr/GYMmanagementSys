@@ -236,6 +236,9 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => ['translati
     Route::get('api-configuration', [ApiConfigurationController::class, 'index'])->name('api-configuration.index');
     Route::put('api-configuration', [ApiConfigurationController::class, 'update'])->name('api-configuration.update');
 
+    // WhatsApp AI Bot QR Code page
+    Route::get('whatsapp-bot-qr', [\App\Http\Controllers\Api\EvolutionBotController::class, 'adminQrPage'])->name('whatsapp-bot-qr');
+
     // fallback route
     Route::get('/404', function () {
         return view('errors.admin.404');

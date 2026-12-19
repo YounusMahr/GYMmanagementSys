@@ -33,3 +33,7 @@ Route::prefix('whatsapp')->group(function () {
     Route::post('/send/text', [WhatsAppController::class, 'sendText']);
     Route::post('/test', [WhatsAppController::class, 'testSend']);
 });
+
+// Evolution API + Groq AI Chatbot Webhook (OmniPulse Instance)
+use App\Http\Controllers\Api\EvolutionBotController;
+Route::post('/evolution/webhook', [EvolutionBotController::class, 'handleWebhook']);

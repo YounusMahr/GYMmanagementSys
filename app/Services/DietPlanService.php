@@ -261,12 +261,11 @@ class DietPlanService
     private function callOpenAI(string $apiKey, string $model, string $prompt): array
     {
         try {
-            // Determine API endpoint - check if using custom API or OpenAI
+            // Determine API endpoint - check if using Groq, custom API, or OpenAI
             $apiEndpoint = 'https://api.openai.com/v1/chat/completions';
-            
-            // If model contains 'nano' or other custom indicators, might be using different endpoint
-            // You can configure a custom endpoint in .env if needed
-            if (config('services.openai.endpoint')) {
+            if (str_starts_with($apiKey, 'gsk_') || str_starts_with($model, 'openai/')) {
+                $apiEndpoint = 'https://api.groq.com/openai/v1/chat/completions';
+            } elseif (config('services.openai.endpoint')) {
                 $apiEndpoint = config('services.openai.endpoint');
             }
             
