@@ -13,20 +13,15 @@ FROM composer:2 AS vendor
 
 WORKDIR /app
 
-# Copy only composer files first to leverage Docker layer caching
-COPY composer.json composer.lock ./
-
-# Install production dependencies without dev packages, scripts, or interaction
+# Copy application source and install production dependencies
+COPY . .
 RUN composer install \
     --no-dev \
     --no-scripts \
-    --no-autoloader \
     --prefer-dist \
-    --no-interaction
-
-# Copy application source and generate optimized autoloader
-COPY . .
-RUN composer dump-autoload --optimize --no-dev
+    --no-interaction \
+    --ignore-platform-reqs \
+    --optimize-autoloader
 
 
 # ------------------------------------------------------------------------------
