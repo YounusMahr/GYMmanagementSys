@@ -7,7 +7,7 @@ on:
   push:
     branches: [ main ]
     paths-ignore:
-      - 'k8s/**'
+      - 'helm/**'
       - '**.md'
   pull_request:
     branches: [ main ]
@@ -97,16 +97,16 @@ jobs:
           cache-to: type=gha,mode=max
 
       # ------------------------------------------------------------------------
-      # Update K8s Manifest Image Tag for ArgoCD Auto-Sync
+      # Update Helm values.yaml Image Tag for ArgoCD Auto-Sync
       # ------------------------------------------------------------------------
-      - name: Update Kubernetes manifest for ArgoCD
+      - name: Update Helm values.yaml for ArgoCD
         run: |
-          sed -i "s|image: .*|image: ${{ env.ECR_REGISTRY }}/${{ env.ECR_REPOSITORY }}:${{ github.sha }}|g" k8s/deployment.yaml
+          sed -i "s|tag: .*|tag: \"${{ github.sha }}\"|g" helm/omnipulse/values.yaml
 
-      - name: Commit updated K8s manifest
+      - name: Commit updated Helm values.yaml
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add k8s/deployment.yaml
-          git diff --staged --quiet || git commit -m "chore(gitops): update ECR image tag to ${{ github.sha }} [skip ci]"
+          git add helm/omnipulse/values.yaml
+          git diff --staged --quiet || git commit -m "chore(gitops): update Helm image tag to ${{ github.sha }} [skip ci]"
           git push

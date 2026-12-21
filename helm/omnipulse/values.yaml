@@ -1,0 +1,28 @@
+# ==============================================================================
+# OmniPulse OS - Helm Values (1 Worker Node Friendly)
+# ==============================================================================
+replicaCount: 1
+
+image:
+  repository: 830460570754.dkr.ecr.ap-south-1.amazonaws.com/ominipulseos
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 9000
+
+ingress:
+  enabled: true
+  className: "nginx"
+  host: "omnipulse.example.com"
+
+resources:
+  requests:
+    cpu: "100m"
+    memory: "256Mi"
+  limits:
+    cpu: "500m"
+    memory: "512Mi"
+
+envSecretName: "omnipulse-env"

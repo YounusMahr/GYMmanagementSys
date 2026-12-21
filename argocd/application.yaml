@@ -1,0 +1,26 @@
+# ==============================================================================
+# OmniPulse OS - ArgoCD Application (GitOps Auto-Sync with Helm)
+# ==============================================================================
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: omnipulse-os
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/YounusMahr/GYMmanagementSys.git
+    targetRevision: main
+    path: helm/omnipulse
+    helm:
+      valueFiles:
+        - values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: omnipulse
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
