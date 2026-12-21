@@ -5,7 +5,7 @@ replicaCount: 1
 
 image:
   repository: 830460570754.dkr.ecr.ap-south-1.amazonaws.com/ominipulseos
-  tag: "latest"
+  tag: "75e6294f831d4a2aa1e032b49ea401546a4eae36"
   pullPolicy: IfNotPresent
 
 service:
