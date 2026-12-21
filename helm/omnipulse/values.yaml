@@ -11,7 +11,7 @@ image:
 service:
   type: LoadBalancer
   port: 80
-  targetPort: 9000
+  targetPort: 80
 
 ingress:
   enabled: true

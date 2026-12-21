@@ -45,10 +45,11 @@ RUN npm run build
 # ------------------------------------------------------------------------------
 FROM php:8.2-fpm-alpine AS production
 
-# Install system dependencies & PHP extensions required by Laravel
+# Install system dependencies, Nginx & PHP extensions required by Laravel
 RUN apk add --no-cache \
     bash \
     curl \
+    nginx \
     libpng-dev \
     libjpeg-turbo-dev \
     freetype-dev \
@@ -92,10 +93,12 @@ RUN mkdir -p storage/framework/{sessions,views,cache} storage/logs bootstrap/cac
     && chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache \
     && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
 
-# Switch to non-root user for security best practice
-USER www-data
+# Copy Nginx config (forwards PHP to 127.0.0.1:9000 inside same container)
+COPY docker/nginx/default.conf /etc/nginx/http.d/default.conf
+RUN sed -i 's/fastcgi_pass app:9000;/fastcgi_pass 127.0.0.1:9000;/g' /etc/nginx/http.d/default.conf
 
-# Expose PHP-FPM port
-EXPOSE 9000
+# Expose HTTP port 80
+EXPOSE 80
 
-CMD ["php-fpm"]
+# Start PHP-FPM in background and Nginx in foreground
+CMD ["sh", "-c", "php-fpm -D && nginx -g 'daemon off;'"]
