@@ -16,7 +16,7 @@ service:
 ingress:
   enabled: true
   className: "nginx"
-  host: "omnipulse.example.com"
+  host: "13.200.169.8.sslip.io"
 
 resources:
   requests:
